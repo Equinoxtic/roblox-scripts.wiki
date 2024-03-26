@@ -22,6 +22,11 @@
 ...
 ```
 
+* In your LocalScript, you will need to paste this code in. This is the overview of this code:
+   + Load and require the ``PostProcessLoader`` ModuleScript.
+   + Use function ``PostProcessLoader.loadPostProcessingEffects()`` to load the effects.
+   + Use function ``PostProcessLoader.loadPostProcessingSettings()`` to load the settings for the effects.
+
 ```.lua
 -- Require the module.
 
@@ -39,11 +44,11 @@ PostProcessLoader.loadPostProcessingSettings()
 
 ```
 
-* To configure the effects, open ``PostProcessLoader`` and go down to where it says ``POST_PROCESSING_SETTINGS``, from there you will see various properties of different effects such as [``Bloom``](https://create.roblox.com/docs/reference/engine/classes/BloomEffect), [``Blur``](https://create.roblox.com/docs/reference/engine/classes/BlurEffect), [``ColorCorrection``](https://create.roblox.com/docs/reference/engine/classes/ColorCorrectionEffect), [``DepthOfField``](https://create.roblox.com/docs/reference/engine/classes/DepthOfFieldEffect), and [``SunRays``](https://create.roblox.com/docs/reference/engine/classes/SunRaysEffect)
+* To configure the effects, open the ``PostProcessLoader`` module and go down to where it says ``POST_PROCESSING_SETTINGS``, from there you will see various properties of different effects such as [``Bloom``](https://create.roblox.com/docs/reference/engine/classes/BloomEffect), [``Blur``](https://create.roblox.com/docs/reference/engine/classes/BlurEffect), [``ColorCorrection``](https://create.roblox.com/docs/reference/engine/classes/ColorCorrectionEffect), [``DepthOfField``](https://create.roblox.com/docs/reference/engine/classes/DepthOfFieldEffect), and [``SunRays``](https://create.roblox.com/docs/reference/engine/classes/SunRaysEffect)
 
 ```lua
 ...
-local POST_PROCESSING_SETTINGS = {
+POST_PROCESSING_SETTINGS = {
     
     -- Bloom Properties.
     
