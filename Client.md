@@ -1,19 +1,45 @@
 ## PostProcessingLoader
 
-* PostProcessingLoader is a simple and lightweight [``LocalScript``](https://create.roblox.com/docs/reference/engine/classes/LocalScript) that can be used to load and configure [``Post-Processing Effects``](https://create.roblox.com/docs/environment/post-processing-effects#adding-post-processing-effects).
-* To get this up and running, you just need to put this in your [``StarterPlayerScripts``](https://create.roblox.com/docs/reference/engine/classes/StarterPlayerScripts)
+* PostProcessingLoader is a simple and lightweight [``Module (ModuleScript)``](https://create.roblox.com/docs/reference/engine/classes/ModuleScript) that can be used to load and configure [``Post-Processing Effects``](https://create.roblox.com/docs/environment/post-processing-effects#adding-post-processing-effects).
+* To get this up and running, you just need to put this in your [``ReplicatedStorage``](https://create.roblox.com/docs/reference/engine/classes/ReplicatedStorage)
 
+```.txt
+...
+|- ReplicatedStorage/
+|  |- PostProcessLoader
+...
 ```
+
+* After this you need to put it on [``StarterPlayer/StarterPlayerScripts``](https://create.roblox.com/docs/reference/engine/classes/StarterPlayerScripts) and create a [``LocalScript``](https://create.roblox.com/docs/reference/engine/classes/LocalScript) (Said LocalScript can have any name. It's advised that you make it something related to the ``PostProcessLoader`` module. ``[example: ClientPostProcessing]``).
+
+```.txt
 ...
 |- StarterPlayer/
 |  |- StarterCharacterScripts/
+|  |  |- ...
 |  |- StarterPlayerScripts/
-|  |  |- PostProcessLoader.lua
+|  |  |- LocalScript
 ...
 ```
 
-* By default, the effects should load once putting it on [``StarterPlayerScripts``](https://create.roblox.com/docs/reference/engine/classes/StarterPlayerScripts).
-* To configure, open the script and go down to where it says ``POST_PROCESSING_SETTINGS``, from there you will see various properties of different effects such as [``Bloom``](https://create.roblox.com/docs/reference/engine/classes/BloomEffect), [``Blur``](https://create.roblox.com/docs/reference/engine/classes/BlurEffect), [``ColorCorrection``](https://create.roblox.com/docs/reference/engine/classes/ColorCorrectionEffect), [``DepthOfField``](https://create.roblox.com/docs/reference/engine/classes/DepthOfFieldEffect), and [``SunRays``](https://create.roblox.com/docs/reference/engine/classes/SunRaysEffect)
+```.lua
+-- Require the module.
+
+local PostProcessLoader = require(game:GetService("ReplicatedStorage").Client:FindFirstChild("PostProcessLoader"))
+
+
+-- Load the effects to create the instances.
+
+PostProcessLoader.loadPostProcessingEffects()
+
+
+-- Load each effects' settings.
+
+PostProcessLoader.loadPostProcessingSettings()
+
+```
+
+* To configure the effects, open ``PostProcessLoader`` and go down to where it says ``POST_PROCESSING_SETTINGS``, from there you will see various properties of different effects such as [``Bloom``](https://create.roblox.com/docs/reference/engine/classes/BloomEffect), [``Blur``](https://create.roblox.com/docs/reference/engine/classes/BlurEffect), [``ColorCorrection``](https://create.roblox.com/docs/reference/engine/classes/ColorCorrectionEffect), [``DepthOfField``](https://create.roblox.com/docs/reference/engine/classes/DepthOfFieldEffect), and [``SunRays``](https://create.roblox.com/docs/reference/engine/classes/SunRaysEffect)
 
 ```lua
 ...
