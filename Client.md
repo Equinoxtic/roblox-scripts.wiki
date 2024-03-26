@@ -28,6 +28,13 @@
    + Use function ``PostProcessLoader.loadPostProcessingSettings()`` to load the settings for the effects.
 
 ```.lua
+--[[
+
+    IMPORTANT: Put this LocalScript in StarterPlayerScripts.
+
+]]
+
+
 -- Require the module.
 
 local PostProcessLoader = require(game:GetService("ReplicatedStorage").Client:FindFirstChild("PostProcessLoader"))
